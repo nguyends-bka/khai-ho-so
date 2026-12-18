@@ -305,3 +305,5 @@ input.o-sua.loi { background: #fde8e8 !important; border-color: #d33 !important;
 .khai-chon { list-style: none; padding: 0; margin: 0 0 10px; max-height: 320px; overflow: auto; }
 .khai-chon li { padding: 5px 0; border-top: 1px solid #eee; }
 .xem-nhu { position: sticky; top: 0; z-index: 20; background: #fff4d6; border-bottom: 1px solid #e8cf8a; padding: 8px 24px; text-align: center; }
+.khai-lech { margin: 8px 0 0; padding: 6px 10px; background: #fff8e6; border-radius: 6px; font-size: 14px; }
+.khai-lech .btn { padding: 3px 10px; font-size: 13px; margin-left: 6px; }

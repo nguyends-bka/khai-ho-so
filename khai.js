@@ -149,7 +149,7 @@
         dienForm(await moGoi(cu.goi));
         daCo = true;
         $('lan-gui').textContent = cu.goi.dien_san ? 'Chi bộ đã điền sẵn một phần. Hãy kiểm tra, bổ sung rồi bấm Lưu và gửi.'
-          : 'Đã gửi lần gần nhất: ' + new Date(cu.cap_nhat).toLocaleString('vi-VN');
+          : (cu.goi.duyet ? 'Chi bộ đã kiểm tra và cập nhật: ' : 'Đã gửi lần gần nhất: ') + new Date(cu.cap_nhat).toLocaleString('vi-VN');
       }
       form.elements.ma_sv.value = mssv;
       $('mk').value = '';
