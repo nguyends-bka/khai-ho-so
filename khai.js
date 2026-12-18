@@ -10,15 +10,26 @@
   const b64 = b => { let s = ''; new Uint8Array(b).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
   const tuB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const S = crypto.subtle;
-  let phien = null;   // {mssv, token, refresh, het, khoa}: chỉ giữ trong bộ nhớ, đóng / tải lại trang là mất
+  let phien = null;   // {mssv, token, refresh, het, loai, khoa, tho}
   let daCo = false;   // đã có bản khai trên kho
+
+  // Giữ phiên trong sessionStorage để F5 không phải đăng nhập lại: chỉ thẻ này đọc được, đóng thẻ là trình duyệt xóa.
+  // Không giữ mật khẩu. Quá NGHI_PHUT không dùng thì bỏ.
+  const CHO = 'khai-phien';
+  function nhoPhien() {
+    if (!phien) return;
+    const { khoa, ...giu } = phien;
+    try { sessionStorage.setItem(CHO, JSON.stringify({ ...giu, luc: Date.now() })); } catch {}
+  }
+  function quenPhien() { phien = null; try { sessionStorage.removeItem(CHO); } catch {} }
+  const taoKhoa = tho => S.importKey('raw', tho, 'AES-GCM', false, ['encrypt', 'decrypt']);
 
   async function tuMatKhau(mssv, mk) {
     const goc = await S.importKey('raw', ma(mk.replace(/[\s-]/g, '').toLowerCase()), 'PBKDF2', false, ['deriveBits']);
     const k = new Uint8Array(await S.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: ma(MUOI + mssv), iterations: SO_VONG }, goc, 512));
     return {
       dangNhap: [...k.slice(0, 32)].map(x => x.toString(16).padStart(2, '0')).join(''),
-      khoa: await S.importKey('raw', k.slice(32), 'AES-GCM', false, ['encrypt', 'decrypt']),
+      khoa: await taoKhoa(k.slice(32)), tho: b64(k.slice(32)),
     };
   }
   async function dongGoi(duLieu) {
@@ -51,7 +62,7 @@
     return { token: j.access_token, refresh: j.refresh_token, het: Date.now() + j.expires_in * 1000, loai: j.user?.app_metadata?.loai };
   }
   async function kho(cach, duong, than) {
-    if (phien.het - Date.now() < 60000) Object.assign(phien, await xin('refresh_token', { refresh_token: phien.refresh }));
+    if (phien.het - Date.now() < 60000) Object.assign(phien, await xin('refresh_token', { refresh_token: phien.refresh })), nhoPhien();
     const r = await fetch(CAU_HINH.url + '/rest/v1/ho_so_nop' + duong, {
       method: cach, body: than && JSON.stringify(than),
       headers: { apikey: CAU_HINH.khoaTruyCap, Authorization: 'Bearer ' + phien.token, 'Content-Type': 'application/json', Prefer: 'return=representation' } });
@@ -134,6 +145,26 @@
     return { ok: true, json: async () => ({ ok: true }) };
   };
 
+  async function moTrang() {   // đã có phiên: tải hồ sơ của mình, mở form
+    const mssv = phien.mssv;
+    const [cu] = await kho('GET', '?select=goi,cap_nhat&mssv=eq.' + mssv);
+    dungForm(phien.loai);
+    if (cu) {
+      dienForm(await moGoi(cu.goi));
+      daCo = true;
+      $('lan-gui').textContent = cu.goi.dien_san ? 'Chi bộ đã điền sẵn một phần. Hãy kiểm tra, bổ sung rồi bấm Lưu và gửi.'
+        : (cu.goi.duyet ? 'Chi bộ đã kiểm tra và cập nhật: ' : 'Đã gửi lần gần nhất: ') + new Date(cu.cap_nhat).toLocaleString('vi-VN');
+    }
+    form.elements.ma_sv.value = mssv;
+    $('mk').value = '';
+    $('khung-dang-nhap').hidden = true; $('khung-khai').hidden = false; $('dang-xuat').hidden = false;
+    $('ten-tk').textContent = mssv;
+    const s = document.createElement('script'); s.src = 'form.js?v=' + CAU_HINH.phienBan; document.body.append(s);   // chạy sau khi đã điền dữ liệu
+    demNghi();
+  }
+  const loiHien = err => err instanceof TypeError ? 'Không kết nối được máy chủ, kiểm tra mạng.'
+    : err.name === 'OperationError' ? 'Không mở được hồ sơ đã gửi. Hãy báo người quản lý cấp lại mật khẩu.' : err.message;
+
   $('dang-nhap').addEventListener('submit', async e => {
     e.preventDefault();
     const nut = e.target.querySelector('button'), loi = $('loi'), mssv = $('mssv').value.trim();
@@ -142,37 +173,46 @@
     nut.disabled = true; nut.textContent = 'Đang đăng nhập…';
     try {
       const k = await tuMatKhau(mssv, $('mk').value);
-      phien = { mssv, khoa: k.khoa, ...await xin('password', { email: `${mssv}@${CAU_HINH.tenMien}`, password: k.dangNhap }) };
-      const [cu] = await kho('GET', '?select=goi,cap_nhat&mssv=eq.' + mssv);
-      dungForm(phien.loai);
-      if (cu) {
-        dienForm(await moGoi(cu.goi));
-        daCo = true;
-        $('lan-gui').textContent = cu.goi.dien_san ? 'Chi bộ đã điền sẵn một phần. Hãy kiểm tra, bổ sung rồi bấm Lưu và gửi.'
-          : (cu.goi.duyet ? 'Chi bộ đã kiểm tra và cập nhật: ' : 'Đã gửi lần gần nhất: ') + new Date(cu.cap_nhat).toLocaleString('vi-VN');
-      }
-      form.elements.ma_sv.value = mssv;
-      $('mk').value = '';
-      $('khung-dang-nhap').hidden = true; $('khung-khai').hidden = false; $('dang-xuat').hidden = false;
-      $('ten-tk').textContent = mssv;
-      const s = document.createElement('script'); s.src = 'form.js?v=' + CAU_HINH.phienBan; document.body.append(s);   // chạy sau khi đã điền dữ liệu
-      demNghi();
+      phien = { mssv, khoa: k.khoa, tho: k.tho, ...await xin('password', { email: `${mssv}@${CAU_HINH.tenMien}`, password: k.dangNhap }) };
+      await moTrang();
     } catch (err) {
-      phien = null;
-      loi.textContent = err instanceof TypeError ? 'Không kết nối được máy chủ, kiểm tra mạng.'
-        : err.name === 'OperationError' ? 'Không mở được hồ sơ đã gửi. Hãy báo người quản lý cấp lại mật khẩu.' : err.message;
+      quenPhien();
+      loi.textContent = loiHien(err);
     } finally { nut.disabled = false; nut.textContent = 'Đăng nhập'; }
   });
 
   // ----- đăng xuất, tự đăng xuất khi không dùng -----
   const chuaLuu = () => typeof coThayDoi !== 'undefined' && coThayDoi;
   let boQua = false, hen;
-  function thoat() { boQua = true; phien = null; form?.reset(); location.reload(); }
+  function thoat() {
+    boQua = true;
+    if (phien) fetch(CAU_HINH.url + '/auth/v1/logout?scope=local', { method: 'POST', keepalive: true,
+      headers: { apikey: CAU_HINH.khoaTruyCap, Authorization: 'Bearer ' + phien.token } }).catch(() => {});
+    quenPhien(); form?.reset(); location.reload();
+  }
   $('dang-xuat').addEventListener('click', () => { if (!chuaLuu() || confirm('Có thay đổi chưa gửi. Vẫn đăng xuất?')) thoat(); });
   addEventListener('beforeunload', e => { if (!boQua && phien && chuaLuu()) e.preventDefault(); });
   function demNghi() {
-    clearTimeout(hen);
+    clearTimeout(hen); nhoPhien();
     if (phien) hen = setTimeout(async () => { try { if (chuaLuu()) await window.guiHoSo(); } catch {} thoat(); }, NGHI_PHUT * 60000);
   }
   ['input', 'click', 'keydown'].forEach(s => document.addEventListener(s, demNghi));
+
+  // ----- F5: mở lại phiên đang dùng của thẻ này -----
+  (async () => {
+    let cu = null;
+    try { cu = JSON.parse(sessionStorage.getItem(CHO)); } catch {}
+    if (!cu) return;
+    if (Date.now() - cu.luc > NGHI_PHUT * 60000) { quenPhien(); $('loi').textContent = 'Đã tự đăng xuất do lâu không dùng.'; return; }
+    $('khung-dang-nhap').hidden = true;
+    try {
+      const { luc, ...giu } = cu;
+      phien = { ...giu, khoa: await taoKhoa(tuB64(cu.tho)) };
+      await moTrang();
+    } catch (err) {
+      if (!(err instanceof TypeError)) quenPhien(); else phien = null;   // mất mạng: giữ phiên, F5 lại khi có mạng
+      $('khung-dang-nhap').hidden = false;
+      $('loi').textContent = err instanceof TypeError ? loiHien(err) + ' Có mạng thì tải lại trang.' : 'Hãy đăng nhập lại.';
+    }
+  })();
 })();
