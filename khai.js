@@ -155,7 +155,7 @@
       $('mk').value = '';
       $('khung-dang-nhap').hidden = true; $('khung-khai').hidden = false; $('dang-xuat').hidden = false;
       $('ten-tk').textContent = mssv;
-      const s = document.createElement('script'); s.src = 'form.js'; document.body.append(s);   // chạy sau khi đã điền dữ liệu
+      const s = document.createElement('script'); s.src = 'form.js?v=' + CAU_HINH.phienBan; document.body.append(s);   // chạy sau khi đã điền dữ liệu
       demNghi();
     } catch (err) {
       phien = null;

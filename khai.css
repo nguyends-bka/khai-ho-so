@@ -20,6 +20,7 @@
 .grid .o-radio { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .grid .o-radio label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; width: auto; }
 .grid .o-radio input { width: auto; margin: 0; }
-.top { gap: 12px; }
-.ten-cb { display: block; font-size: 13px; opacity: .9; }
+.top { gap: 4px 20px; flex-wrap: wrap; }
+.ten-cb { margin-left: auto; }
+@media (max-width: 640px) { .top .brand { font-size: 16px; } .ten-cb { margin-left: 0; } #dang-xuat { margin-left: auto; } }
 #dang-xuat { white-space: nowrap; }
