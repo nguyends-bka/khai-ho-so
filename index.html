@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://caknhilnkaggnfzbtegn.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khai hồ sơ Đảng viên</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="khai.css">
+</head>
+<body>
+<header class="top"><span class="brand" id="ten-trang">Khai hồ sơ Đảng viên</span>
+  <button type="button" id="dang-xuat" class="btn" hidden>Đăng xuất (<span id="ten-tk"></span>)</button></header>
+<main>
+  <section id="khung-dang-nhap" class="card">
+    <h1>Đăng nhập</h1>
+    <form id="dang-nhap">
+      <label>MSSV<input id="mssv" inputmode="numeric" autocomplete="username" required></label>
+      <label>Mật khẩu<input id="mk" type="password" autocomplete="current-password" required></label>
+      <p id="loi" role="alert"></p>
+      <button class="btn primary">Đăng nhập</button>
+    </form>
+    <p class="muted">Tài khoản do chi bộ cấp. Quên mật khẩu thì liên hệ người đã cấp tài khoản.</p>
+  </section>
+  <section id="khung-khai" hidden>
+    <p class="tom-tat">Bạn chỉ xem và sửa được hồ sơ của chính mình. Nội dung được mã hóa trước khi gửi, chỉ bạn và người quản lý hồ sơ của chi bộ mở được. Có thể gửi nhiều lần, lần sau thay lần trước.</p>
+    <div id="cho-form"></div>
+    <div id="thanh-gui">
+      <span><span id="trang-thai-luu" class="trang-thai"></span> <span id="lan-gui" class="muted"></span> <span class="nhac-trong" hidden></span></span>
+      <button type="button" class="btn primary" data-luu>Lưu và gửi</button>
+    </div>
+  </section>
+</main>
+
+<template id="form-ket_nap"><form id="f">
+  
+  <fieldset>
+    <legend>Thông tin cá nhân</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Họ và tên</span>
+        
+        
+          
+          <input type="text" name="ho_ten" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>MSSV</span>
+        
+        
+          
+          <input type="text" name="ma_sv" value="" placeholder=""  readonly class="chi-doc" tabindex="-1">
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Giới tính</span>
+        
+        
+          <select name="gioi_tinh">
+            <option value=""></option>
+            <option >Nam</option><option >Nữ</option>
+          </select>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày sinh</span>
+        
+        
+          
+          <input type="date" name="ngay_sinh" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Dân tộc</span>
+        
+        
+          
+          <input type="text" name="dan_toc" value="" placeholder="Kinh" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Tôn giáo</span>
+        
+        
+          
+          <input type="text" name="ton_giao" value="" placeholder="Không" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Quê quán</span>
+        
+        
+          
+          <input type="text" name="que_quan" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Nơi cư trú hiện nay</span>
+        
+        
+          
+          <input type="text" name="noi_cu_tru" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Lớp / đơn vị (cũng là tên chi đoàn)</span>
+        
+        
+          
+          <input type="text" name="don_vi" value="" placeholder="Kỹ Thuật máy tính 03 - K70" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Kết quả học tập, rèn luyện</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Điểm CPA</span>
+        
+        
+          
+          <input type="text" name="diem_cpa" value="" placeholder="3,25" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số tín chỉ tích lũy</span>
+        
+        
+          
+          <input type="number" name="so_tc_tich_luy" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số tín chỉ chưa đạt</span>
+        
+        
+          
+          <input type="number" name="so_tc_chua_dat" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>GPA học kỳ (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="gpa_ky_1" value="2025.1" placeholder="2025.1" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="gpa_1" value="" placeholder="3.xx" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>GPA học kỳ (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="gpa_ky_2" value="2025.2" placeholder="2025.2" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="gpa_2" value="" placeholder="3.xx" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o " data-an-khi="xl_ren_luyen=Không xét (SV hệ đào tạo Quốc tế)">
+        <span>Điểm rèn luyện (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="hoc_ky_1" value="2025.1" placeholder="2025.1" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="drl_hk1" value="" placeholder="85" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o " data-an-khi="xl_ren_luyen=Không xét (SV hệ đào tạo Quốc tế)">
+        <span>Điểm rèn luyện (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="hoc_ky_2" value="2025.2" placeholder="2025.2" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="drl_hk2" value="" placeholder="85" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Xếp loại học tập</span>
+        
+        
+          <select name="xl_hoc_tap" class="goi-y" data-tu-truong="diem_cpa" data-nguong="3.6,3.2,2.5,2.0,1.0,0" data-tu="1" title="Tự gợi ý theo điểm, chọn lại được">
+            <option value=""></option>
+            <option >Xuất sắc</option><option >Giỏi</option><option >Khá</option><option >Trung bình</option><option >Yếu</option><option >Kém</option>
+          </select>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Xếp loại rèn luyện</span>
+        
+        
+          <select name="xl_ren_luyen" class="goi-y" data-tu-truong="drl_hk1,drl_hk2" data-nguong="90,80,65,50,35,0" data-tu="1" title="Tự gợi ý theo điểm, chọn lại được">
+            <option value=""></option>
+            <option >Xuất sắc</option><option >Tốt</option><option >Khá</option><option >Trung bình</option><option >Yếu</option><option >Kém</option><option >Không xét (SV hệ đào tạo Quốc tế)</option>
+          </select>
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Quá trình công tác, khen thưởng, kỷ luật</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Đơn vị công tác</span>
+        
+        
+          
+          <input type="text" name="don_vi_cong_tac" value="" placeholder="Để trống: tự ghi Chi đoàn &lt;lớp&gt;, Trường CNTT&amp;TT, Đại học Bách khoa Hà Nội" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Chức vụ, đơn vị công tác hiện nay</span>
+        
+        
+          
+          <input type="text" name="chuc_vu_hien_nay" value="Không" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Trình độ chuyên môn</span>
+        
+        
+          
+          <input type="text" name="trinh_do" value="12/12" placeholder="" >
+        
+      </label>
+      
+      
+      <div class="o full">
+        <span>Tóm tắt quá trình công tác</span>
+        
+        
+          
+          <div class="ds" data-ten="qua_trinh">
+            
+            
+            <div data-ds="qua_trinh" class="ds-dong hai-cot">
+              
+              
+              
+              <label data-cot="thoi_gian" class=""><span>Thời gian (vd Tháng 1/2025 - nay)</span>
+                
+                <input type="text" name="qua_trinh__thoi_gian" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="noi_dung" class=""><span>Công việc, chức vụ, đơn vị</span>
+                
+                <input type="text" name="qua_trinh__noi_dung" value="">
+                
+              </label>
+              
+              
+              <button type="button" class="link-danger ds-xoa">Xóa dòng này</button>
+            </div>
+            
+            <button type="button" class="btn ds-them">+ Thêm dòng</button>
+          </div>
+        
+      </div>
+      
+      
+      <div class="o full">
+        <span>Khen thưởng</span>
+        
+        
+          
+          
+          
+          <div class="dem-dong">
+            <textarea name="khen_thuong" style="display:none">Không</textarea>
+            <div class="dd-chon">
+              <label><input type="checkbox" class="dd-khong" checked> Không</label>
+              <span class="muted">hoặc số lượng:</span>
+              <input type="number" class="dd-so" min="1" max="30" value="">
+            </div>
+            <div class="dd-ds"></div>
+          </div>
+        
+      </div>
+      
+      
+      <label class="o ">
+        <span>Kỷ luật</span>
+        
+        
+          
+          <input type="text" name="ky_luat" value="Không" placeholder="" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Hoàn cảnh gia đình</legend>
+    <p class="muted">Người đã mất thì tích “Đã mất” rồi nhập năm mất. Anh, chị, em ruột: bấm “+ Thêm người thân”.</p>
+    <div class="grid">
+      
+      
+      <div class="o full">
+        <span>Người thân</span>
+        
+        
+          
+          <div class="ds" data-ten="gia_dinh">
+            
+            
+            <div data-ds="gia_dinh" class="ds-dong nhieu-cot">
+              
+              
+              
+              <label data-cot="quan_he" class=""><span>Quan hệ (Bố đẻ, Mẹ đẻ, Anh trai...)</span>
+                
+                <input type="text" name="gia_dinh__quan_he" value="Bố đẻ">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="ho_ten" class=""><span>Họ và tên</span>
+                
+                <input type="text" name="gia_dinh__ho_ten" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nam_sinh" class=""><span>Năm sinh</span>
+                
+                <input type="text" name="gia_dinh__nam_sinh" value="">
+                
+              </label>
+              
+              
+              
+              
+              
+              
+              <label class="ds-o-co" data-cot="da_mat"><input type="hidden" name="gia_dinh__da_mat" value=""><input type="checkbox" class="ds-co" data-co="da_mat" > Đã mất</label>
+              
+              
+              
+              
+              <label data-cot="nam_mat" class="" data-hien-khi-co="da_mat" hidden><span>Mất năm</span>
+                
+                <input type="text" name="gia_dinh__nam_mat" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="noi_o" class=""><span data-nhan="Nơi ở hiện nay" data-nhan-mat="Nơi ở trước khi mất">Nơi ở hiện nay</span>
+                
+                <input type="text" name="gia_dinh__noi_o" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nghe_nghiep" class=""><span data-nhan="Nghề nghiệp" data-nhan-mat="Nghề nghiệp trước khi mất">Nghề nghiệp</span>
+                
+                <input type="text" name="gia_dinh__nghe_nghiep" value="">
+                
+              </label>
+              
+              
+              
+              
+              <div data-cot="thai_do" class="full"><span data-nhan="Thái độ chính trị" data-nhan-mat="Thái độ chính trị trước khi mất">Thái độ chính trị</span>
+                
+                <textarea name="gia_dinh__thai_do" rows="4"></textarea>
+                
+          
+          
+          <div class="mau-cau mc-tich" data-nhom="thai_do" data-nhieu>
+            <ul>
+              
+              <li><label class="mc-chon" data-mau="Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......"><input type="checkbox"><span class="mc-noi">Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc.</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương.</span></label></li>
+              
+            </ul>
+            <label class="mc-khac-o">Khác: <input type="text" class="mc-khac" placeholder="Nội dung khác (nếu có)"></label>
+            <p class="muted">Tích vào câu phù hợp, ô trống trong câu là chỗ cần nhập. <button type="button" class="link mc-luu">+ Lưu nội dung ô "Khác" thành mẫu</button> (gõ "....." ở chỗ muốn có ô nhập)</p>
+          </div>
+          
+
+                
+              </div>
+              
+              
+              <button type="button" class="link-danger ds-xoa">Xóa dòng này</button>
+            </div>
+            
+            
+            <div data-ds="gia_dinh" class="ds-dong nhieu-cot">
+              
+              
+              
+              <label data-cot="quan_he" class=""><span>Quan hệ (Bố đẻ, Mẹ đẻ, Anh trai...)</span>
+                
+                <input type="text" name="gia_dinh__quan_he" value="Mẹ đẻ">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="ho_ten" class=""><span>Họ và tên</span>
+                
+                <input type="text" name="gia_dinh__ho_ten" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nam_sinh" class=""><span>Năm sinh</span>
+                
+                <input type="text" name="gia_dinh__nam_sinh" value="">
+                
+              </label>
+              
+              
+              
+              
+              
+              
+              <label class="ds-o-co" data-cot="da_mat"><input type="hidden" name="gia_dinh__da_mat" value=""><input type="checkbox" class="ds-co" data-co="da_mat" > Đã mất</label>
+              
+              
+              
+              
+              <label data-cot="nam_mat" class="" data-hien-khi-co="da_mat" hidden><span>Mất năm</span>
+                
+                <input type="text" name="gia_dinh__nam_mat" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="noi_o" class=""><span data-nhan="Nơi ở hiện nay" data-nhan-mat="Nơi ở trước khi mất">Nơi ở hiện nay</span>
+                
+                <input type="text" name="gia_dinh__noi_o" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nghe_nghiep" class=""><span data-nhan="Nghề nghiệp" data-nhan-mat="Nghề nghiệp trước khi mất">Nghề nghiệp</span>
+                
+                <input type="text" name="gia_dinh__nghe_nghiep" value="">
+                
+              </label>
+              
+              
+              
+              
+              <div data-cot="thai_do" class="full"><span data-nhan="Thái độ chính trị" data-nhan-mat="Thái độ chính trị trước khi mất">Thái độ chính trị</span>
+                
+                <textarea name="gia_dinh__thai_do" rows="4"></textarea>
+                
+          
+          
+          <div class="mau-cau mc-tich" data-nhom="thai_do" data-nhieu>
+            <ul>
+              
+              <li><label class="mc-chon" data-mau="Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......"><input type="checkbox"><span class="mc-noi">Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc.</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương.</span></label></li>
+              
+            </ul>
+            <label class="mc-khac-o">Khác: <input type="text" class="mc-khac" placeholder="Nội dung khác (nếu có)"></label>
+            <p class="muted">Tích vào câu phù hợp, ô trống trong câu là chỗ cần nhập. <button type="button" class="link mc-luu">+ Lưu nội dung ô "Khác" thành mẫu</button> (gõ "....." ở chỗ muốn có ô nhập)</p>
+          </div>
+          
+
+                
+              </div>
+              
+              
+              <button type="button" class="link-danger ds-xoa">Xóa dòng này</button>
+            </div>
+            
+            
+            <div data-ds="gia_dinh" class="ds-dong nhieu-cot">
+              
+              
+              
+              <label data-cot="quan_he" class=""><span>Quan hệ (Bố đẻ, Mẹ đẻ, Anh trai...)</span>
+                
+                <input type="text" name="gia_dinh__quan_he" value="Ông nội">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="ho_ten" class=""><span>Họ và tên</span>
+                
+                <input type="text" name="gia_dinh__ho_ten" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nam_sinh" class=""><span>Năm sinh</span>
+                
+                <input type="text" name="gia_dinh__nam_sinh" value="">
+                
+              </label>
+              
+              
+              
+              
+              
+              
+              <label class="ds-o-co" data-cot="da_mat"><input type="hidden" name="gia_dinh__da_mat" value=""><input type="checkbox" class="ds-co" data-co="da_mat" > Đã mất</label>
+              
+              
+              
+              
+              <label data-cot="nam_mat" class="" data-hien-khi-co="da_mat" hidden><span>Mất năm</span>
+                
+                <input type="text" name="gia_dinh__nam_mat" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="noi_o" class=""><span data-nhan="Nơi ở hiện nay" data-nhan-mat="Nơi ở trước khi mất">Nơi ở hiện nay</span>
+                
+                <input type="text" name="gia_dinh__noi_o" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nghe_nghiep" class=""><span data-nhan="Nghề nghiệp" data-nhan-mat="Nghề nghiệp trước khi mất">Nghề nghiệp</span>
+                
+                <input type="text" name="gia_dinh__nghe_nghiep" value="">
+                
+              </label>
+              
+              
+              
+              
+              <div data-cot="thai_do" class="full"><span data-nhan="Thái độ chính trị" data-nhan-mat="Thái độ chính trị trước khi mất">Thái độ chính trị</span>
+                
+                <textarea name="gia_dinh__thai_do" rows="4"></textarea>
+                
+          
+          
+          <div class="mau-cau mc-tich" data-nhom="thai_do" data-nhieu>
+            <ul>
+              
+              <li><label class="mc-chon" data-mau="Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......"><input type="checkbox"><span class="mc-noi">Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc.</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương.</span></label></li>
+              
+            </ul>
+            <label class="mc-khac-o">Khác: <input type="text" class="mc-khac" placeholder="Nội dung khác (nếu có)"></label>
+            <p class="muted">Tích vào câu phù hợp, ô trống trong câu là chỗ cần nhập. <button type="button" class="link mc-luu">+ Lưu nội dung ô "Khác" thành mẫu</button> (gõ "....." ở chỗ muốn có ô nhập)</p>
+          </div>
+          
+
+                
+              </div>
+              
+              
+              <button type="button" class="link-danger ds-xoa">Xóa dòng này</button>
+            </div>
+            
+            
+            <div data-ds="gia_dinh" class="ds-dong nhieu-cot">
+              
+              
+              
+              <label data-cot="quan_he" class=""><span>Quan hệ (Bố đẻ, Mẹ đẻ, Anh trai...)</span>
+                
+                <input type="text" name="gia_dinh__quan_he" value="Bà nội">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="ho_ten" class=""><span>Họ và tên</span>
+                
+                <input type="text" name="gia_dinh__ho_ten" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nam_sinh" class=""><span>Năm sinh</span>
+                
+                <input type="text" name="gia_dinh__nam_sinh" value="">
+                
+              </label>
+              
+              
+              
+              
+              
+              
+              <label class="ds-o-co" data-cot="da_mat"><input type="hidden" name="gia_dinh__da_mat" value=""><input type="checkbox" class="ds-co" data-co="da_mat" > Đã mất</label>
+              
+              
+              
+              
+              <label data-cot="nam_mat" class="" data-hien-khi-co="da_mat" hidden><span>Mất năm</span>
+                
+                <input type="text" name="gia_dinh__nam_mat" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="noi_o" class=""><span data-nhan="Nơi ở hiện nay" data-nhan-mat="Nơi ở trước khi mất">Nơi ở hiện nay</span>
+                
+                <input type="text" name="gia_dinh__noi_o" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nghe_nghiep" class=""><span data-nhan="Nghề nghiệp" data-nhan-mat="Nghề nghiệp trước khi mất">Nghề nghiệp</span>
+                
+                <input type="text" name="gia_dinh__nghe_nghiep" value="">
+                
+              </label>
+              
+              
+              
+              
+              <div data-cot="thai_do" class="full"><span data-nhan="Thái độ chính trị" data-nhan-mat="Thái độ chính trị trước khi mất">Thái độ chính trị</span>
+                
+                <textarea name="gia_dinh__thai_do" rows="4"></textarea>
+                
+          
+          
+          <div class="mau-cau mc-tich" data-nhom="thai_do" data-nhieu>
+            <ul>
+              
+              <li><label class="mc-chon" data-mau="Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......"><input type="checkbox"><span class="mc-noi">Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc.</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương.</span></label></li>
+              
+            </ul>
+            <label class="mc-khac-o">Khác: <input type="text" class="mc-khac" placeholder="Nội dung khác (nếu có)"></label>
+            <p class="muted">Tích vào câu phù hợp, ô trống trong câu là chỗ cần nhập. <button type="button" class="link mc-luu">+ Lưu nội dung ô "Khác" thành mẫu</button> (gõ "....." ở chỗ muốn có ô nhập)</p>
+          </div>
+          
+
+                
+              </div>
+              
+              
+              <button type="button" class="link-danger ds-xoa">Xóa dòng này</button>
+            </div>
+            
+            
+            <div data-ds="gia_dinh" class="ds-dong nhieu-cot">
+              
+              
+              
+              <label data-cot="quan_he" class=""><span>Quan hệ (Bố đẻ, Mẹ đẻ, Anh trai...)</span>
+                
+                <input type="text" name="gia_dinh__quan_he" value="Ông ngoại">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="ho_ten" class=""><span>Họ và tên</span>
+                
+                <input type="text" name="gia_dinh__ho_ten" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nam_sinh" class=""><span>Năm sinh</span>
+                
+                <input type="text" name="gia_dinh__nam_sinh" value="">
+                
+              </label>
+              
+              
+              
+              
+              
+              
+              <label class="ds-o-co" data-cot="da_mat"><input type="hidden" name="gia_dinh__da_mat" value=""><input type="checkbox" class="ds-co" data-co="da_mat" > Đã mất</label>
+              
+              
+              
+              
+              <label data-cot="nam_mat" class="" data-hien-khi-co="da_mat" hidden><span>Mất năm</span>
+                
+                <input type="text" name="gia_dinh__nam_mat" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="noi_o" class=""><span data-nhan="Nơi ở hiện nay" data-nhan-mat="Nơi ở trước khi mất">Nơi ở hiện nay</span>
+                
+                <input type="text" name="gia_dinh__noi_o" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nghe_nghiep" class=""><span data-nhan="Nghề nghiệp" data-nhan-mat="Nghề nghiệp trước khi mất">Nghề nghiệp</span>
+                
+                <input type="text" name="gia_dinh__nghe_nghiep" value="">
+                
+              </label>
+              
+              
+              
+              
+              <div data-cot="thai_do" class="full"><span data-nhan="Thái độ chính trị" data-nhan-mat="Thái độ chính trị trước khi mất">Thái độ chính trị</span>
+                
+                <textarea name="gia_dinh__thai_do" rows="4"></textarea>
+                
+          
+          
+          <div class="mau-cau mc-tich" data-nhom="thai_do" data-nhieu>
+            <ul>
+              
+              <li><label class="mc-chon" data-mau="Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......"><input type="checkbox"><span class="mc-noi">Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc.</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương.</span></label></li>
+              
+            </ul>
+            <label class="mc-khac-o">Khác: <input type="text" class="mc-khac" placeholder="Nội dung khác (nếu có)"></label>
+            <p class="muted">Tích vào câu phù hợp, ô trống trong câu là chỗ cần nhập. <button type="button" class="link mc-luu">+ Lưu nội dung ô "Khác" thành mẫu</button> (gõ "....." ở chỗ muốn có ô nhập)</p>
+          </div>
+          
+
+                
+              </div>
+              
+              
+              <button type="button" class="link-danger ds-xoa">Xóa dòng này</button>
+            </div>
+            
+            
+            <div data-ds="gia_dinh" class="ds-dong nhieu-cot">
+              
+              
+              
+              <label data-cot="quan_he" class=""><span>Quan hệ (Bố đẻ, Mẹ đẻ, Anh trai...)</span>
+                
+                <input type="text" name="gia_dinh__quan_he" value="Bà ngoại">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="ho_ten" class=""><span>Họ và tên</span>
+                
+                <input type="text" name="gia_dinh__ho_ten" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nam_sinh" class=""><span>Năm sinh</span>
+                
+                <input type="text" name="gia_dinh__nam_sinh" value="">
+                
+              </label>
+              
+              
+              
+              
+              
+              
+              <label class="ds-o-co" data-cot="da_mat"><input type="hidden" name="gia_dinh__da_mat" value=""><input type="checkbox" class="ds-co" data-co="da_mat" > Đã mất</label>
+              
+              
+              
+              
+              <label data-cot="nam_mat" class="" data-hien-khi-co="da_mat" hidden><span>Mất năm</span>
+                
+                <input type="text" name="gia_dinh__nam_mat" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="noi_o" class=""><span data-nhan="Nơi ở hiện nay" data-nhan-mat="Nơi ở trước khi mất">Nơi ở hiện nay</span>
+                
+                <input type="text" name="gia_dinh__noi_o" value="">
+                
+              </label>
+              
+              
+              
+              
+              <label data-cot="nghe_nghiep" class=""><span data-nhan="Nghề nghiệp" data-nhan-mat="Nghề nghiệp trước khi mất">Nghề nghiệp</span>
+                
+                <input type="text" name="gia_dinh__nghe_nghiep" value="">
+                
+              </label>
+              
+              
+              
+              
+              <div data-cot="thai_do" class="full"><span data-nhan="Thái độ chính trị" data-nhan-mat="Thái độ chính trị trước khi mất">Thái độ chính trị</span>
+                
+                <textarea name="gia_dinh__thai_do" rows="4"></textarea>
+                
+          
+          
+          <div class="mau-cau mc-tich" data-nhom="thai_do" data-nhieu>
+            <ul>
+              
+              <li><label class="mc-chon" data-mau="Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......"><input type="checkbox"><span class="mc-noi">Đảng viên ĐCS Việt Nam, sinh hoạt tại chi bộ ....., Đảng bộ ......</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương và nơi làm việc.</span></label></li>
+              
+              <li><label class="mc-chon" data-mau="Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương."><input type="checkbox"><span class="mc-noi">Chấp hành tốt chủ trương chính sách của Đảng, pháp luật của nhà nước và các quy định của địa phương.</span></label></li>
+              
+            </ul>
+            <label class="mc-khac-o">Khác: <input type="text" class="mc-khac" placeholder="Nội dung khác (nếu có)"></label>
+            <p class="muted">Tích vào câu phù hợp, ô trống trong câu là chỗ cần nhập. <button type="button" class="link mc-luu">+ Lưu nội dung ô "Khác" thành mẫu</button> (gõ "....." ở chỗ muốn có ô nhập)</p>
+          </div>
+          
+
+                
+              </div>
+              
+              
+              <button type="button" class="link-danger ds-xoa">Xóa dòng này</button>
+            </div>
+            
+            <button type="button" class="btn ds-them">+ Thêm người thân</button>
+          </div>
+        
+      </div>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Giấy chứng nhận, đơn xin vào Đảng</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Ngày giấy chứng nhận học lớp nhận thức về Đảng</span>
+        
+        
+          
+          <input type="date" name="ngay_gcn_nhan_thuc" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày viết đơn xin vào Đảng</span>
+        
+        
+          
+          <input type="date" name="ngay_don_vao_dang" value="" placeholder="" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Họp Chi Đoàn</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Tên chi đoàn (tự lấy từ ô Lớp / đơn vị)</span>
+        
+        
+          
+          <output class="hien-thi" data-tu="don_vi" data-tien-to="Chi Đoàn ">(chưa nhập Lớp / đơn vị)</output>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số văn bản (chỉ nhập số)</span>
+        
+        
+          
+          
+            
+            
+            
+            <span class="o-so-vb">
+              <input type="text" inputmode="numeric" name="so_vb_chi_doan" value="" placeholder="12">
+              <span class="hau-to">-<span class="kh-chu">BNX/CĐ</span></span>
+              <input type="text" class="kh-nhap" name="ky_hieu_chi_doan" value="BNX/CĐ" data-mac-dinh="BNX/CĐ" hidden>
+              <button type="button" class="kh-sua" title="Đổi ký hiệu văn bản">sửa</button>
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày họp chi đoàn</span>
+        
+        
+          
+          <input type="date" name="ngay_hop_chi_doan" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Tổng số đoàn viên chi đoàn</span>
+        
+        
+          
+          <input type="number" name="so_doan_vien" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số được hỏi ý kiến (dự họp)</span>
+        
+        
+          
+          <input type="number" name="so_dv_du_hop" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số tán thành</span>
+        
+        
+          
+          <input type="number" name="so_dv_dong_y" value="" placeholder="" min=0>
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Nhận xét nơi cư trú</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Chi bộ nơi cư trú</span>
+        
+        
+          
+          <input type="text" name="chi_uy_cu_tru" value="" placeholder="Chi bộ TDP số 1, Đảng bộ phường Bạch Mai, TP Hà Nội" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày nhận xét</span>
+        
+        
+          
+          <input type="date" name="ngay_nx_cu_tru" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Tổng số đ/c chi ủy nơi cư trú (được hỏi ý kiến)</span>
+        
+        
+          
+          <input type="text" name="so_chi_uy_cu_tru" value="" placeholder="07" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số đ/c chi ủy nơi cư trú tán thành</span>
+        
+        
+          
+          <input type="text" name="so_cu_tru_dong_y" value="" placeholder="07" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+</form></template>
+
+<template id="form-chuyen_chinh_thuc"><form id="f">
+  
+  <fieldset>
+    <legend>Thông tin cá nhân</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Họ và tên</span>
+        
+        
+          
+          <input type="text" name="ho_ten" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>MSSV</span>
+        
+        
+          
+          <input type="text" name="ma_sv" value="" placeholder=""  readonly class="chi-doc" tabindex="-1">
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Giới tính</span>
+        
+        
+          <select name="gioi_tinh">
+            <option value=""></option>
+            <option >Nam</option><option >Nữ</option>
+          </select>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày sinh</span>
+        
+        
+          
+          <input type="date" name="ngay_sinh" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Dân tộc</span>
+        
+        
+          
+          <input type="text" name="dan_toc" value="" placeholder="Kinh" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Tôn giáo</span>
+        
+        
+          
+          <input type="text" name="ton_giao" value="" placeholder="Không" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Quê quán</span>
+        
+        
+          
+          <input type="text" name="que_quan" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Nơi cư trú hiện nay</span>
+        
+        
+          
+          <input type="text" name="noi_cu_tru" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Lớp / đơn vị (cũng là tên chi đoàn)</span>
+        
+        
+          
+          <input type="text" name="don_vi" value="" placeholder="Kỹ Thuật máy tính 03 - K70" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Thông tin kết nạp</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Ngày cấp có thẩm quyền ra QĐ kết nạp</span>
+        
+        
+          
+          <input type="date" name="ngay_qd_ket_nap" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Nơi ra quyết định</span>
+        
+        
+          
+          <input type="text" name="cap_ra_qd" value="" placeholder="Đảng ủy Trường ĐH CNTT&amp;TT" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày kết nạp</span>
+        
+        
+          
+          <input type="date" name="ngay_ket_nap" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Chi bộ kết nạp</span>
+        
+        
+          
+          <input type="text" name="noi_ket_nap" value="" placeholder="Toán- Thể dục- Quốc Phòng" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Đảng bộ kết nạp</span>
+        
+        
+          
+          <input type="text" name="dang_bo_ket_nap" value="" placeholder="Trường THPT Bỉm Sơn" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Đảng viên hướng dẫn</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Họ và tên ĐVHD</span>
+        
+        
+          
+          <input type="text" name="ho_ten_dvhd" value="" placeholder="" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Kết quả học tập, rèn luyện</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Điểm CPA</span>
+        
+        
+          
+          <input type="text" name="diem_cpa" value="" placeholder="3,25" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số tín chỉ tích lũy</span>
+        
+        
+          
+          <input type="number" name="so_tc_tich_luy" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số tín chỉ chưa đạt</span>
+        
+        
+          
+          <input type="number" name="so_tc_chua_dat" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>GPA học kỳ (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="gpa_ky_1" value="2025.1" placeholder="2025.1" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="gpa_1" value="" placeholder="3.xx" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>GPA học kỳ (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="gpa_ky_2" value="2025.2" placeholder="2025.2" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="gpa_2" value="" placeholder="3.xx" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o " data-an-khi="xl_ren_luyen=Không xét (SV hệ đào tạo Quốc tế)">
+        <span>Điểm rèn luyện (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="hoc_ky_1" value="2025.1" placeholder="2025.1" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="drl_hk1" value="" placeholder="85" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o " data-an-khi="xl_ren_luyen=Không xét (SV hệ đào tạo Quốc tế)">
+        <span>Điểm rèn luyện (học kỳ : điểm)</span>
+        
+        
+          
+          
+            
+            <span class="o-cap">
+              <input type="text" name="hoc_ky_2" value="2025.2" placeholder="2025.2" class="cap-ky">
+              <b>:</b>
+              <input type="text" inputmode="decimal" name="drl_hk2" value="" placeholder="85" class="cap-diem">
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Xếp loại học tập</span>
+        
+        
+          <select name="xl_hoc_tap" class="goi-y" data-tu-truong="diem_cpa" data-nguong="3.6,3.2,2.5,2.0,1.0,0" data-tu="1" title="Tự gợi ý theo điểm, chọn lại được">
+            <option value=""></option>
+            <option >Xuất sắc</option><option >Giỏi</option><option >Khá</option><option >Trung bình</option><option >Yếu</option><option >Kém</option>
+          </select>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Xếp loại rèn luyện</span>
+        
+        
+          <select name="xl_ren_luyen" class="goi-y" data-tu-truong="drl_hk1,drl_hk2" data-nguong="90,80,65,50,35,0" data-tu="1" title="Tự gợi ý theo điểm, chọn lại được">
+            <option value=""></option>
+            <option >Xuất sắc</option><option >Tốt</option><option >Khá</option><option >Trung bình</option><option >Yếu</option><option >Kém</option><option >Không xét (SV hệ đào tạo Quốc tế)</option>
+          </select>
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Khen thưởng, kỷ luật, giấy chứng nhận</legend>
+    <p class="muted">Không có khen thưởng, kỷ luật thì để số 0.</p>
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Khen thưởng (trong thời gian dự bị)</span>
+        
+        
+          
+          <input type="text" name="khen_thuong" value="0" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Kỷ luật (trong thời gian dự bị)</span>
+        
+        
+          
+          <input type="text" name="ky_luat" value="0" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày giấy chứng nhận lớp Bồi dưỡng đảng viên mới</span>
+        
+        
+          
+          <input type="date" name="ngay_gcn_dvm" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <div class="o full">
+        <span>Giấy chứng nhận bồi dưỡng nộp kèm</span>
+        
+        
+          <span class="o-radio">
+            
+            <label><input type="radio" name="loai_gcn_dvm" value="Bản gốc" checked> Bản gốc</label>
+            
+            <label><input type="radio" name="loai_gcn_dvm" value="Bản sao (do bản gốc đã nộp trong hồ sơ gốc ở VPĐU)" > Bản sao (do bản gốc đã nộp trong hồ sơ gốc ở VPĐU)</label>
+            
+          </span>
+        
+      </div>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Họp Chi Đoàn</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Tên chi đoàn (tự lấy từ ô Lớp / đơn vị)</span>
+        
+        
+          
+          <output class="hien-thi" data-tu="don_vi" data-tien-to="Chi Đoàn ">(chưa nhập Lớp / đơn vị)</output>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số văn bản (chỉ nhập số)</span>
+        
+        
+          
+          
+            
+            
+            
+            <span class="o-so-vb">
+              <input type="text" inputmode="numeric" name="so_vb_chi_doan" value="" placeholder="12">
+              <span class="hau-to">-<span class="kh-chu">BNX/CĐ</span></span>
+              <input type="text" class="kh-nhap" name="ky_hieu_chi_doan" value="BNX/CĐ" data-mac-dinh="BNX/CĐ" hidden>
+              <button type="button" class="kh-sua" title="Đổi ký hiệu văn bản">sửa</button>
+            </span>
+          
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày họp chi đoàn</span>
+        
+        
+          
+          <input type="date" name="ngay_hop_chi_doan" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Tổng số đoàn viên chi đoàn</span>
+        
+        
+          
+          <input type="number" name="so_doan_vien" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số được hỏi ý kiến (dự họp)</span>
+        
+        
+          
+          <input type="number" name="so_dv_du_hop" value="" placeholder="" min=0>
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số tán thành</span>
+        
+        
+          
+          <input type="number" name="so_dv_dong_y" value="" placeholder="" min=0>
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+  <fieldset>
+    <legend>Nhận xét nơi cư trú</legend>
+    
+    <div class="grid">
+      
+      
+      <label class="o ">
+        <span>Chi bộ nơi cư trú</span>
+        
+        
+          
+          <input type="text" name="chi_uy_cu_tru" value="" placeholder="Chi bộ TDP số 1, Đảng bộ phường Bạch Mai, TP Hà Nội" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Ngày nhận xét</span>
+        
+        
+          
+          <input type="date" name="ngay_nx_cu_tru" value="" placeholder="" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Tổng số đ/c chi ủy nơi cư trú (được hỏi ý kiến)</span>
+        
+        
+          
+          <input type="text" name="so_chi_uy_cu_tru" value="" placeholder="07" >
+        
+      </label>
+      
+      
+      <label class="o ">
+        <span>Số đ/c chi ủy nơi cư trú tán thành</span>
+        
+        
+          
+          <input type="text" name="so_cu_tru_dong_y" value="" placeholder="07" >
+        
+      </label>
+      
+    </div>
+  </fieldset>
+  
+</form></template>
+
+<script src="cau_hinh.js"></script>
+<script src="khai.js"></script>
+</body>
+</html>

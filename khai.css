@@ -1,0 +1,22 @@
+[hidden] { display: none !important; }
+#khung-dang-nhap { max-width: 380px; margin: 40px auto; }
+#dang-nhap label { display: block; margin-bottom: 12px; font-weight: 600; }
+#dang-nhap input { display: block; width: 100%; padding: 9px 10px; font: inherit; border: 1px solid var(--vien); border-radius: 6px; margin-top: 4px; }
+#loi { color: var(--do); min-height: 1.5em; margin: 0 0 8px; }
+#dang-xuat { padding: 5px 12px; font-size: 13px; }
+#thanh-gui { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--vien); border-radius: 10px; padding: 10px 16px; margin-top: 16px; z-index: 5; }
+#toast { bottom: 90px !important; }
+/* mẫu câu tự lưu chỉ dùng trên máy quản lý */
+.mc-tich > p.muted { display: none; }
+@media (max-width: 640px) {
+  main { padding: 12px 10px 40px; }
+  .grid, .ds-dong { grid-template-columns: 1fr !important; }
+  .grid > *, .ds-dong > * { grid-column: 1 / -1 !important; }
+  .grid > *, .ds-dong > * { min-width: 0; }
+  .grid input, .grid select, .grid textarea { min-width: 0; max-width: 100%; }
+  #thanh-gui { flex-direction: column; align-items: stretch; gap: 8px; text-align: center; }
+  #toast { bottom: 150px !important; }
+}
+.grid .o-radio { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.grid .o-radio label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; width: auto; }
+.grid .o-radio input { width: auto; margin: 0; }
